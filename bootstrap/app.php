@@ -1,5 +1,7 @@
 <?php
 
+use App\Services\Bpjs\BpjsException;
+use App\Services\Bpjs\QueueException;
 use App\Services\SatuSehat\SatuSehatException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -26,4 +28,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'message' => $e->getMessage(),
             'satusehat_status' => $e->status,
         ], $e->status && $e->status < 500 ? 422 : 502));
+
+        $exceptions->render(fn (BpjsException $e) => response()->json([
+            'message' => $e->getMessage(),
+            'bpjs_service' => $e->service,
+            'bpjs_code' => $e->bpjsCode,
+        ], $e->service === null || $e->status === null ? 502 : 422));
+
+        $exceptions->render(fn (QueueException $e) => response()->json(['message' => $e->getMessage()], 422));
     })->create();

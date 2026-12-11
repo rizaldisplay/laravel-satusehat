@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['nik', 'name', 'ihs_number'])]
+#[Fillable(['nik', 'name', 'ihs_number', 'bpjs_doctor_code'])]
 class Practitioner extends Model
 {
     public function visits(): HasMany
